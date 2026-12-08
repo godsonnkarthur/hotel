@@ -9,7 +9,9 @@ A hotel and guest house system that runs on **GitHub Pages** with a **Firebase**
 - **Housekeeping:** rooms go dirty on check-out and are marked clean by staff.
 - **Payments:** record cash, Mobile Money, card or bank payments, with printable invoices and receipts.
 - **Restaurant:** orders from guests, with menu management.
-- **Staff roles:** manager, reception, housekeeping, kitchen.
+- **Staff roles:** manager, reception, housekeeping, kitchen, with self sign-up for invited staff.
+- **Photos** for rooms and menu items: upload or take with the camera.
+- **Platform owner area** with hotels and billing.
 - **Multi-hotel:** `?h=hotel-id` selects the hotel. Name, colour, hero image and highlights are set per hotel.
 - **iPhone friendly:** no input zoom, safe-area support, bottom-sheet popups.
 
@@ -34,14 +36,21 @@ Open `index.html` before adding Firebase. It runs on browser storage with sample
 7. **GitHub:** create a repository, upload all files, then Settings → Pages → deploy from the `main` branch, root folder.
 8. **Authorized domain:** Firebase → Authentication → Settings → Authorized domains, add `YOURNAME.github.io`.
 
-## Adding a hotel
-1. Open `https://YOURNAME.github.io/REPO/?h=royal-palm#admin` and sign in with your `SUPER` email.
-2. In **Settings**, set the hotel name, tagline, city, phone, WhatsApp number (digits only, with country code, for example `233200000000`), accent colour, hero image and highlights.
-3. In **Rooms**, add each room (for example "Room 101 - Deluxe"). If the hotel has a restaurant, add the menu in **Menu**.
-4. In **Staff**, add the manager, receptionists, housekeeping and kitchen staff by email. Create each person's login in Firebase Authentication → Users.
-5. Give guests `https://YOURNAME.github.io/REPO/?h=royal-palm` and staff the same link ending in `#admin`.
+## Platform owner (you)
+Sign in at `.../#admin` with the email in `SUPER`, then tap **Platform** in the top bar (or open `.../#platform`).
+- **Hotels:** create a hotel (ID, name, manager email, plan, monthly fee, paid-until date). This also makes the manager's staff record. Open, edit, suspend or activate any hotel.
+- **Billing:** record each hotel's payment (Mobile Money, bank, cash or cheque), choose how many months it covers, and the hotel's paid-until date moves forward. Print a receipt for any payment. The top shows hotels, overdue hotels, monthly recurring income and money collected this month.
+- A hotel that is suspended or past its paid-until date shows "temporarily unavailable" to guests and staff. You can still open it.
+- Online payment collection (Paystack and similar) is not included. Payments are recorded by you.
+
+## How a hotel gets started
+1. Create the hotel in **Platform → Hotels** with the manager's email.
+2. Give the manager the link `https://YOURNAME.github.io/REPO/?h=hotel-id#admin`.
+3. The manager taps **Create account**, uses that email, verifies it from their inbox, then signs in.
+4. The manager sets the hotel name, colour, phone and WhatsApp number in **Settings**, then adds rooms and menu items with photos (upload from the gallery or take a photo with the camera).
+5. In **Staff**, the manager adds receptionists, housekeeping and kitchen staff by email. Each person uses the same link, taps **Create account** with their email, verifies it, and signs in. They only see their own hotel and the screens for their role.
 
 ## Notes
-- Roles (reception, kitchen and so on) hide screens in the app. Firebase rules keep each hotel's data separate from other hotels but do not enforce individual roles.
+- Photos are shrunk on the phone and stored with the room or menu item, so no paid Firebase Storage plan is needed.
+- Firebase rules keep hotels separate, make only managers able to change staff, and only the platform owner able to change billing. Individual screens per role are hidden in the app but not enforced by Firebase.
 - Guests cannot see which rooms are taken, so staff confirm online requests.
-- Online payments and notifications (SMS or email) are not included.
