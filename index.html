@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0f1c"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏨%3C/text%3E%3C/svg%3E">
+<title>DANEST HOTEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1c;--card:#121a2c;--line:#222e47;--gold:#d4a853;--gold2:#f0d48a;--glow:#d4a85338;--tx:#f2f4f9;--mut:#9aa6bd;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg);color-scheme:dark}html.lock{overflow:hidden}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + var(--sat)) 5% 12px;background:rgba(10,15,28,.78);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line)}
+nav b{font-family:"Playfair Display",Georgia,serif;font-size:20px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+nav div{display:flex;gap:18px;align-items:center;font-size:14px;flex:none}nav div a:not(.btn):hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:0;padding:0 26px;border-radius:999px;font-weight:600;cursor:pointer;font-size:16px;box-shadow:0 8px 24px var(--glow);-webkit-appearance:none;appearance:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn.sm{min-height:40px;padding:0 16px;font-size:14px;box-shadow:none}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--gold);box-shadow:none}.btn.red{background:#e5484d;color:#fff}
+.hero{min-height:88vh;min-height:88svh;display:flex;align-items:center;padding:60px 6%;background:radial-gradient(900px 520px at 88% 8%,var(--glow),transparent 60%),radial-gradient(700px 500px at 0% 100%,#2b4a8a55,transparent 60%),#0d1426;background-size:cover;background-position:center}
+.eyebrow{display:inline-block;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold2);border:1px solid var(--line);background:#ffffff0a;padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(42px,10vw,88px);line-height:1.05;margin-bottom:6px}.hero p{color:#c3cbdc;font-size:clamp(17px,4vw,21px);margin:16px 0 32px;max-width:540px}.hero .btn{margin:0 10px 12px 0}
+.strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:20px 5%;background:#0d1426;border-block:1px solid var(--line)}.strip span{font-size:13px;color:#c3cbdc;background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+section{padding:76px 5%;scroll-margin-top:calc(64px + var(--sat))}h2{font-size:clamp(28px,6vw,38px);margin-bottom:30px}h2:after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.card{background:linear-gradient(180deg,#151f35,#0f1729);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #0006;animation:up .5s both}
+@media(hover:hover){.card{transition:.25s}.card:hover{transform:translateY(-6px);border-color:var(--gold)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.img{position:relative;height:200px;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#1c2a47,#2d4170) center/cover}.img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#000a)}
+.tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:15px;font-weight:600;color:var(--gold2);background:#000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px}.tag small{color:#c3cbdc}
+.pad{padding:18px}.pad p{color:var(--mut);font-size:14px;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}small,.mut{color:var(--mut);font-size:13px}
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000b;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:20;padding:16px}#modal.on{display:flex}
+.box{background:#121a2c;border:1px solid var(--line);border-radius:22px;padding:24px;width:100%;max-width:460px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:up .3s both}
+input,select,textarea{display:block;width:100%;min-height:48px;padding:12px 14px;margin:6px 0 14px;background:#0a0f1c;border:1px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
+input[type=date]{min-width:0;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}input[type=color]{-webkit-appearance:auto;appearance:auto;padding:4px}
+select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa6bd' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+label{font-size:13px;color:var(--mut)}
+.cartbtn{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + var(--sab));z-index:9;box-shadow:0 10px 34px #000c}
+footer{padding:40px 5% calc(40px + var(--sab));border-top:1px solid var(--line);color:var(--mut);text-align:center}
+.wrap{padding:22px 5% calc(40px + var(--sab))}.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 0 20px;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;min-height:42px;background:var(--card);border:1px solid var(--line);padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px}.tabs .on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border-color:transparent;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.stat{background:linear-gradient(160deg,#18233b,#101828);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--mut);font-size:14px}.stat b{font-family:"Playfair Display",serif;font-size:30px;color:var(--gold2);display:block;line-height:1.2}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;font-size:13px}tr:last-child td{border-bottom:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0 12px}.two>*{min-width:0}td select{min-height:42px;margin:0;padding-top:6px;padding-bottom:6px}
+@media(max-width:640px){.pn div a:not(.btn){display:none}section{padding:56px 5%}.hero{padding:44px 6%}#modal{align-items:flex-end;padding:0}.box{max-width:none;border-radius:26px 26px 0 0;padding-bottom:calc(26px + var(--sab));animation:sheet .3s both}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div id="app"></div><div id="modal"></div>
+<script type="module">
+/* ====== 1. PASTE YOUR FIREBASE CONFIG HERE (Project settings > Your apps > Web) ====== */
+const CFG={apiKey:"AIzaSyAZFmi22opbNNDKF1hGWKgncC4F3wh2Mr0",authDomain:"hotel-1a3be.firebaseapp.com",projectId:"hotel-1a3be",storageBucket:"hotel-1a3be.firebasestorage.app",messagingSenderId:"164408289815",appId:"1:164408289815:web:8035bcdd467fde348c8a52"};
+const SUPER=["danestitconsult@gmail.com"]; // 2. PUT YOUR OWN LOGIN EMAIL(S) HERE: platform owners with manager access to every hotel
+const HID=(new URLSearchParams(location.search).get("h")||"main").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40)||"main"; // hotel id from ?h=
+const DEMO=CFG.apiKey.startsWith("YOUR"); // demo mode = browser storage, admin password "admin"
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"GH₵ "+Number(n||0).toLocaleString(),bg=u=>u?`background-image:url('${esc(u)}')`:"";
+let S={},rooms=[],menu=[],bookings=[],orders=[],user=null,cart={},tab="frontdesk",view="",fdD="",staff=[],role="",calMo="";
+const DEF={name:HID=="main"?"DANEST HOTEL":HID.replace(/-/g," ").toUpperCase(),tagline:"Comfort, calm and great food",phone:"+233 20 000 0000",whatsapp:"233200000000",city:"Winneba, Ghana",restaurant:true,color:"#d4a853",hero:"",amenities:"Free Wi-Fi, Air conditioning, 24/7 front desk, Secure parking"};
+let D;
+if(DEMO){
+ const L=k=>JSON.parse(localStorage.getItem("h_"+HID+"_"+k)||"null"),W=(k,v)=>localStorage.setItem("h_"+HID+"_"+k,JSON.stringify(v));
+ D={list:async c=>L(c)||[],put:async(c,id,o)=>W(c,[...(L(c)||[]).filter(x=>x.id!=id),{...o,id}]),add:async(c,o)=>W(c,[...(L(c)||[]),{...o,id:Date.now()+Math.random().toString(36).slice(2,5)}]),
+ upd:async(c,id,o)=>W(c,(L(c)||[]).map(x=>x.id==id?{...x,...o}:x)),del:async(c,id)=>W(c,(L(c)||[]).filter(x=>x.id!=id)),
+ getS:async()=>L("settings"),setS:async o=>W("settings",o),
+ login:async(e,p)=>{if(p!=="admin")throw 0;sessionStorage.hu=e;return{email:e}},logout:async()=>{delete sessionStorage.hu;user=null},
+ onAuth:cb=>cb(sessionStorage.hu?{email:sessionStorage.hu}:null)};
+}else{
+ const F="https://www.gstatic.com/firebasejs/10.12.2/",[A,Fs,Au]=await Promise.all([import(F+"firebase-app.js"),import(F+"firebase-firestore.js"),import(F+"firebase-auth.js")]);
+ const app=A.initializeApp(CFG),fs=Fs.getFirestore(app),au=Au.getAuth(app);
+ D={list:async c=>(await Fs.getDocs(Fs.collection(fs,"hotels",HID,c))).docs.map(d=>({...d.data(),id:d.id})),add:(c,o)=>Fs.addDoc(Fs.collection(fs,"hotels",HID,c),o),put:(c,id,o)=>Fs.setDoc(Fs.doc(fs,"hotels",HID,c,id),o),
+ upd:(c,id,o)=>Fs.updateDoc(Fs.doc(fs,"hotels",HID,c,id),o),del:(c,id)=>Fs.deleteDoc(Fs.doc(fs,"hotels",HID,c,id)),
+ getS:async()=>{const s=await Fs.getDoc(Fs.doc(fs,"hotels",HID,"meta","settings"));return s.exists()?s.data():null},setS:o=>Fs.setDoc(Fs.doc(fs,"hotels",HID,"meta","settings"),o),
+ login:async(e,p)=>(await Au.signInWithEmailAndPassword(au,e,p)).user,logout:()=>Au.signOut(au),onAuth:cb=>Au.onAuthStateChanged(au,cb)};
+}
+async function load(){
+ S={...DEF,...(await D.getS()||{})};document.title=S.name;theme();rooms=await D.list("rooms");menu=await D.list("menu");
+ if(DEMO&&!rooms.length){
+  for(const r of [["Standard Room","Cosy room with AC, Wi-Fi and TV",250,2],["Deluxe Room","Spacious king bed, balcony and breakfast",420,2],["Family Suite","Two bedrooms, living area and kitchenette",750,5]])await D.add("rooms",{name:r[0],desc:r[1],price:r[2],guests:r[3],available:true,img:""});
+  for(const m of [["Jollof Rice & Chicken","Mains",65],["Grilled Tilapia & Banku","Mains",80],["Club Sandwich","Snacks",45],["Fresh Fruit Juice","Drinks",20]])await D.add("menu",{name:m[0],cat:m[1],price:m[2],available:true,img:""});
+  rooms=await D.list("rooms");menu=await D.list("menu");
+ }
+ if(user){bookings=await D.list("bookings");orders=await D.list("orders");staff=await D.list("staff")}
+}
+const modal=h=>{document.documentElement.classList.add("lock");$("#modal").innerHTML=`<div class="box">${h}</div>`;$("#modal").classList.add("on")};
+const close=()=>{$("#modal").classList.remove("on");document.documentElement.classList.remove("lock")};$("#modal").onclick=e=>{if(e.target.id=="modal")close()};
+const wa=t=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
+Object.assign(window,{close});
+
+/* ====== PUBLIC SITE ====== */
+function pub(){view="pub";const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ $("#app").innerHTML=`<nav class=pn><b>${esc(S.name)}</b><div><a href="#rooms">Rooms</a>${S.restaurant?'<a href="#menu">Restaurant</a>':""}<a href="#contact">Contact</a><a class="btn sm ghost" href="#admin">Staff</a></div></nav>
+ <header class="hero" style="${S.hero?`background-image:linear-gradient(180deg,#0a0f1ccc,#0a0f1c),url('${esc(S.hero)}')`:""}"><div><span class=eyebrow>★★★★★ · ${esc(S.city)}</span><h1>${esc(S.name)}</h1><p>${esc(S.tagline)}</p><a class="btn" href="#rooms">Book a room</a>${S.restaurant?'<a class="btn ghost" href="#menu">Order food</a>':""}</div></header>
+ ${(S.amenities||"").trim()?`<div class=strip>${S.amenities.split(",").filter(x=>x.trim()).map(x=>`<span>✦ ${esc(x.trim())}</span>`).join("")}</div>`:""}
+ <section id="rooms"><h2>Rooms &amp; Suites</h2><div class="grid">${rooms.filter(r=>r.available!==false).map(r=>`<div class="card"><div class="img" style="${bg(r.img)}"><span class=tag>${money(r.price)}<small> /night</small></span>${r.img?"":"🛏️"}</div><div class="pad"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p><div class="row"><small>👥 Up to ${esc(r.guests)} guests</small><button class="btn sm" onclick="book('${r.id}')">Book now</button></div></div></div>`).join("")||"<p class=mut>Rooms coming soon.</p>"}</div></section>
+ ${S.restaurant?`<section id="menu" style="background:#0e1627"><h2>Our Restaurant</h2><div class="grid">${menu.filter(m=>m.available!==false).map(m=>`<div class="card"><div class="img" style="height:130px;${bg(m.img)}">${m.img?"":"🍽️"}</div><div class="pad"><small>${esc(m.cat)}</small><h3>${esc(m.name)}</h3><div class="row"><b>${money(m.price)}</b><button class="btn sm" onclick="addCart('${m.id}')">Add</button></div></div></div>`).join("")||"<p class=mut>Menu coming soon.</p>"}</div></section>`:""}
+ <section id="contact"><h2>Contact Us</h2><p style="margin-bottom:18px">📍 ${esc(S.city)}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn ghost" href="tel:${esc(String(S.phone).replace(/[^+\d]/g,""))}">📞 ${esc(S.phone)}</a><a class="btn" href="${wa("Hello, I have an enquiry.")}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
+ <footer>© ${new Date().getFullYear()} ${esc(S.name)}</footer>${n?`<button class="btn cartbtn" onclick="checkout()">🛒 Order (${n})</button>`:""}`}
+window.book=id=>{const r=rooms.find(x=>x.id==id),t=new Date().toISOString().slice(0,10);
+ modal(`<h3>Book ${esc(r.name)}</h3><p class=mut>${money(r.price)} per night</p><br><form onsubmit="saveBooking(event,'${id}')"><label>Full name</label><input name=name required><label>Phone</label><input name=phone required><div class=two><div><label>Check-in</label><input type=date name=ci min=${t} required></div><div><label>Check-out</label><input type=date name=co min=${t} required></div></div><label>Guests</label><input type=number name=guests value=1 min=1 max=${r.guests}><button class=btn style="width:100%">Confirm booking request</button></form>`)};
+window.saveBooking=async(e,id)=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),r=rooms.find(x=>x.id==id),nights=Math.round((new Date(f.co)-new Date(f.ci))/864e5);
+ if(nights<1)return alert("Check-out must be after check-in.");
+ const b={roomId:id,room:r.name,name:f.name,phone:f.phone,ci:f.ci,co:f.co,guests:+f.guests,nights,total:nights*r.price,status:"pending",created:Date.now()};
+ await D.add("bookings",b);modal(`<h3>Request received ✅</h3><p class=mut>${nights} night(s) · ${money(b.total)}. We will confirm shortly.</p><br><a class=btn target=_blank href="${wa(`Hi, I booked ${r.name} from ${f.ci} to ${f.co} (${f.name}).`)}">Confirm on WhatsApp</a> <button class="btn ghost" onclick="close()">Close</button>`)};
+window.addCart=id=>{cart[id]=(cart[id]||0)+1;pub();location.hash="#menu"};
+window.qty=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];Object.keys(cart).length?checkout():close();pub()};
+window.checkout=()=>{const items=Object.entries(cart).map(([id,q])=>({...menu.find(m=>m.id==id),q})),total=items.reduce((a,i)=>a+i.q*i.price,0);
+ modal(`<h3>Your order</h3>${items.map(i=>`<div class=row><span>${esc(i.name)}</span><span><button class="btn sm ghost" onclick="qty('${i.id}',-1)">−</button> ${i.q} <button class="btn sm ghost" onclick="qty('${i.id}',1)">+</button></span></div>`).join("")}<p style="margin:14px 0"><b>Total: ${money(total)}</b></p>
+ <form onsubmit="saveOrder(event,${total})"><label>Your name</label><input name=name required><label>Room / table number</label><input name=where required><label>Notes</label><textarea name=note rows=2></textarea><button class=btn style="width:100%">Place order</button></form>`)};
+window.saveOrder=async(e,total)=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ const items=Object.entries(cart).map(([id,q])=>`${q}x ${menu.find(m=>m.id==id).name}`).join(", ");
+ await D.add("orders",{...f,items,total,status:"new",created:Date.now()});cart={};pub();modal(`<h3>Order sent 🍽️</h3><p class=mut>The kitchen has received your order.</p><br><button class=btn onclick="close()">Done</button>`)};
+
+/* ====== ADMIN ====== */
+async function admin(){view="admin";
+ if(!user){$("#app").innerHTML=`<nav><b>Staff Login</b><a href="#">← Back to site</a></nav><div class=wrap style="max-width:380px;margin:40px auto"><form onsubmit="login(event)"><label>Email</label><input name=e ${DEMO?"value=demo":""} required><label>Password</label><input name=p type=password required>${DEMO?'<p class=mut>Demo mode: password is <b>admin</b></p><br>':""}<button class=btn style="width:100%">Sign in</button></form></div>`;return}
+ await load();role=SUPER.includes((user.email||"").toLowerCase())?"manager":staff.find(x=>x.email==(user.email||"").toLowerCase())?.role||"none";
+ if(role=="none"){$("#app").innerHTML='<nav><b>No access</b><button class="btn sm ghost" onclick="logout()">Sign out</button></nav><div class=wrap><p>Your account is not registered as staff. Ask the manager to add you.</p></div>';return}
+ const AL=["frontdesk","calendar","overview","bookings","payments","housekeeping","rooms","menu","orders","staff","settings"].filter(t=>(S.restaurant||!["menu","orders"].includes(t))&&(role=="manager"||(ROLES[role]||[]).includes(t)));if(!AL.includes(tab))tab=AL[0];
+ const td=new Date().toISOString().slice(0,10),act=bookings.filter(b=>b.status!="cancelled"),rev=act.reduce((a,b)=>a+b.total,0)+orders.filter(o=>o.status!="cancelled").reduce((a,o)=>a+o.total,0);
+ const sel=(c,id,v,opts)=>`<select onchange="setSt('${c}','${id}',this.value)">${opts.map(o=>`<option ${o==v?"selected":""}>${o}</option>`).join("")}</select>`;
+ const tabs={
+ frontdesk:fdView(),calendar:calView(),payments:payView(),housekeeping:hkView(),staff:staffView(),
+ overview:`<div class=stats><div class=stat><b>${bookings.filter(b=>b.status=="pending").length}</b>Pending bookings</div><div class=stat><b>${bookings.filter(b=>b.ci==td&&b.status!="cancelled").length}</b>Check-ins today</div><div class=stat><b>${orders.filter(o=>o.status=="new").length}</b>New food orders</div><div class=stat><b>${money(rev)}</b>Total revenue</div></div>`,
+ bookings:`<div class=tw><table><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th></th></tr>${[...bookings].sort((a,b)=>b.created-a.created).map(b=>`<tr><td>${esc(b.name)}<br><small>${esc(b.phone)}</small></td><td>${esc(b.room)}</td><td>${b.ci} → ${b.co}</td><td>${money(b.total)}</td><td>${sel("bookings",b.id,b.status,["pending","confirmed","checked-in","checked-out","cancelled"])}</td><td><button class="btn sm red" onclick="rm('bookings','${b.id}')">✕</button></td></tr>`).join("")}</table></div>`,
+ rooms:`<form class=two onsubmit="add(event,'rooms')"><div><label>Room name / number (e.g. Room 101 - Deluxe)</label><input name=name required></div><div><label>Price/night</label><input name=price type=number required></div><div><label>Max guests</label><input name=guests type=number value=2></div><div><label>Photo URL (optional)</label><input name=img></div><div style="grid-column:1/-1"><label>Description</label><input name=desc></div><button class=btn>Add room</button></form><div class=tw><table>${rooms.map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.price)}</td><td>${sel("rooms",r.id,r.available===false?"unavailable":"available",["available","unavailable"])}</td><td><button class="btn sm red" onclick="rm('rooms','${r.id}')">✕</button></td></tr>`).join("")}</table></div>`,
+ menu:`<form class=two onsubmit="add(event,'menu')"><div><label>Dish / drink</label><input name=name required></div><div><label>Category</label><input name=cat value=Mains></div><div><label>Price</label><input name=price type=number required></div><div><label>Photo URL (optional)</label><input name=img></div><button class=btn>Add item</button></form><div class=tw><table>${menu.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.cat)}</td><td>${money(m.price)}</td><td>${sel("menu",m.id,m.available===false?"sold out":"available",["available","sold out"])}</td><td><button class="btn sm red" onclick="rm('menu','${m.id}')">✕</button></td></tr>`).join("")}</table></div>`,
+ orders:`<div class=tw><table><tr><th>Guest</th><th>Where</th><th>Items</th><th>Total</th><th>Status</th></tr>${[...orders].sort((a,b)=>b.created-a.created).map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.where)}</td><td>${esc(o.items)}<br><small>${esc(o.note)}</small></td><td>${money(o.total)}</td><td>${sel("orders",o.id,o.status,["new","preparing","served","cancelled"])}</td></tr>`).join("")}</table></div>`,
+ settings:`<form class=two onsubmit="saveS(event)">${["name","tagline","city","phone","whatsapp","amenities","hero"].map(k=>`<div><label>${{hero:"Hero image URL (optional)",amenities:"Highlights (comma separated)"}[k]||k}</label><input name=${k} value="${esc(S[k])}"></div>`).join("")}<div><label>Accent colour</label><input type=color name=color value="${esc(S.color||"#d4a853")}"></div><div><label>Has restaurant?</label><select name=restaurant><option value=1 ${S.restaurant?"selected":""}>Yes</option><option value=0 ${S.restaurant?"":"selected"}>No</option></select></div><button class=btn>Save settings</button></form><p class=mut style="margin-top:14px">Guest link for this hotel: <b>${location.origin+location.pathname}?h=${HID}</b></p>${SUPER.includes((user.email||"").toLowerCase())?`<form class=two style="margin-top:18px" onsubmit="event.preventDefault();location.href='?h='+this.hid.value.toLowerCase().replace(/[^a-z0-9-]/g,'')+'#admin'"><div><label>Open or create another hotel (ID like royal-palm)</label><input name=hid required></div><button class=btn>Open hotel</button></form>`:""}`};
+ $("#app").innerHTML=`<nav><b>${esc(S.name)} · Dashboard</b><div><a href="#">View site</a><button class="btn sm ghost" onclick="logout()">Sign out</button></div></nav><div class=wrap><div class=tabs>${AL.map(t=>`<button class="${t==tab?"on":""}" onclick="tab='${t}';admin()">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div>${tabs[tab]}</div>`}
+Object.assign(window,{admin,
+ login:async e=>{e.preventDefault();const f=new FormData(e.target);try{user=await D.login(f.get("e"),f.get("p"));admin()}catch{alert("Login failed")}},
+ logout:async()=>{await D.logout();user=null;location.hash="";route()},
+ setSt:async(c,id,v)=>{if(c=="bookings"&&["confirmed","checked-in"].includes(v)){const b=bookings.find(x=>x.id==id);if(clash(b.roomId,b.ci,b.co,id))return alert("Room already taken for these dates.")}if(c=="bookings"&&v=="checked-out"){const b=bookings.find(x=>x.id==id);if(b.total-(b.paid||0)>0&&!confirm("Unpaid balance of "+money(b.total-(b.paid||0))+". Check out anyway?"))return;await D.upd("rooms",b.roomId,{hk:"dirty"})}await D.upd(c,id,["rooms","menu"].includes(c)?{available:v=="available"}:{status:v});admin()},
+ rm:async(c,id)=>{if(confirm("Delete this record?")){await D.del(c,id);admin()}},
+ add:async(e,c)=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(f.price)f.price=+f.price;if(f.guests)f.guests=+f.guests;await D.add(c,{...f,available:true});admin()},
+ saveS:async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.restaurant=f.restaurant=="1";await D.setS(f);admin()}});
+Object.defineProperty(window,"tab",{get:()=>tab,set:v=>tab=v});
+
+/* ====== FRONT DESK ====== */
+const today=()=>new Date().toISOString().slice(0,10),addDay=(d,n=1)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
+const clash=(rid,a,z,ex)=>bookings.find(b=>b.roomId==rid&&b.id!=ex&&["confirmed","checked-in"].includes(b.status)&&b.ci<z&&b.co>a);
+function roomState(r,d){const bs=bookings.filter(b=>b.roomId==r.id),t=today();
+ const o=bs.find(b=>b.status=="checked-in"&&b.ci<=d&&(d<b.co||d<=t));if(o)return["occupied",o];
+ const v=bs.find(b=>["confirmed","pending"].includes(b.status)&&b.ci<=d&&b.co>d);if(v)return["reserved",v];
+ return[r.available===false?"off":"vacant"]}
+function fdView(){fdD=fdD||today();const c={vacant:0,reserved:0,occupied:0,off:0},col={vacant:"#2fb67c",reserved:"#d4a853",occupied:"#e5484d",off:"#64708a"};
+ const tiles=rooms.map(r=>{const[s,b]=roomState(r,fdD);c[s]++;
+  const act=s=="vacant"?`<button class="btn sm" onclick="walkin('${r.id}','${fdD}')">Book / Walk-in</button>`:s=="reserved"?`<button class="btn sm" onclick="setSt('bookings','${b.id}','checked-in')">Check in</button>`:s=="occupied"?`<button class="btn sm red" onclick="setSt('bookings','${b.id}','checked-out')">Check out</button>`:"";
+  return `<div class=card style="border-top:4px solid ${col[s]}"><div class=pad><div class=row><h3>${esc(r.name)}</h3><small style="color:${col[s]}">${s=="off"?"UNAVAILABLE":s.toUpperCase()}${b&&b.status=="pending"?" (pending)":""}${r.hk=="dirty"?" · 🧹 DIRTY":""}</small></div><p>${b?esc(b.name)+" · "+esc(b.phone)+"<br>"+b.ci+" → "+b.co:money(r.price)+" / night"}</p>${act}</div></div>`}).join("");
+ return `<div class=stats><div class=stat><b style="color:#2fb67c">${c.vacant}</b>Vacant</div><div class=stat><b>${c.reserved}</b>Reserved</div><div class=stat><b style="color:#e5484d">${c.occupied}</b>Occupied</div><div class=stat><b>${rooms.length}</b>Total rooms</div></div>
+ <div class=two style="margin:18px 0;align-items:end"><div><label>Room board for date</label><input type=date value=${fdD} onchange="setFd(this.value)"></div><div><label>Find free rooms from</label><input type=date id=fa value=${fdD}></div><div><label>to (check-out)</label><input type=date id=fz value=${addDay(fdD)}></div><div><button class=btn style="margin-bottom:12px" onclick="findFree()">Check availability</button></div></div>
+ <div class=grid>${tiles||"<p class=mut>Add your rooms in the Rooms tab first.</p>"}</div>`}
+Object.assign(window,{
+ setFd:v=>{fdD=v;admin()},
+ findFree:()=>{const a=$("#fa").value,z=$("#fz").value;if(!a||!z||z<=a)return alert("Choose a check-in date and a later check-out date.");
+  const free=rooms.filter(r=>r.available!==false&&!clash(r.id,a,z));
+  modal(`<h3>Free rooms</h3><p class=mut>${a} → ${z} · ${free.length} available</p><br>${free.map(r=>`<div class=row style="margin:0 0 10px"><span>${esc(r.name)}<br><small>${money(r.price)} / night</small></span><button class="btn sm" onclick="walkin('${r.id}','${a}','${z}')">Book</button></div>`).join("")||"<p class=mut>No rooms free for these dates.</p>"}<br><button class="btn ghost" onclick="close()">Close</button>`)},
+ walkin:(id,a,z)=>{const r=rooms.find(x=>x.id==id);z=z||addDay(a);
+  modal(`<h3>${esc(r.name)}</h3><p class=mut>${money(r.price)} per night</p><br><form onsubmit="saveWalkin(event,'${id}')"><label>Guest name</label><input name=name required><label>Phone</label><input name=phone required><div class=two><div><label>Check-in</label><input type=date name=ci value=${a} required></div><div><label>Check-out</label><input type=date name=co value=${z} required></div></div><label>Guests</label><input type=number name=guests value=1 min=1><button class=btn style="width:100%">Save booking</button></form>`)},
+ saveWalkin:async(e,id)=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),r=rooms.find(x=>x.id==id),n=Math.round((new Date(f.co)-new Date(f.ci))/864e5);
+  if(n<1)return alert("Check-out must be after check-in.");
+  if(clash(id,f.ci,f.co))return alert("This room is already booked for those dates.");
+  await D.add("bookings",{roomId:id,room:r.name,name:f.name,phone:f.phone,ci:f.ci,co:f.co,guests:+f.guests,nights:n,total:n*r.price,status:f.ci<=today()?"checked-in":"confirmed",source:"frontdesk",created:Date.now()});
+  close();admin()}});
+
+/* ====== ROLES, CALENDAR, HOUSEKEEPING, PAYMENTS ====== */
+const ROLES={reception:["frontdesk","calendar","bookings","payments","housekeeping"],housekeeping:["housekeeping"],kitchen:["orders","menu"]};
+function calView(){calMo=calMo||today().slice(0,7);const[y,m]=calMo.split("-").map(Number),n=new Date(y,m,0).getDate(),days=[...Array(n)].map((_,i)=>`${calMo}-${String(i+1).padStart(2,"0")}`),
+ colr={pending:"#8a7440",confirmed:"#d4a853","checked-in":"#e5484d","checked-out":"#64708a"};
+ return `<div class=row style="justify-content:flex-start;gap:12px"><button class="btn sm ghost" onclick="setMo(-1)">‹</button><b>${new Date(y,m-1).toLocaleString("en",{month:"long",year:"numeric"})}</b><button class="btn sm ghost" onclick="setMo(1)">›</button></div>
+ <p class=mut style="margin:8px 0">Gold = confirmed · dark gold = pending · red = checked in · grey = checked out. Hover a cell for the guest.</p>
+ <div class=tw><table style="font-size:11px"><tr><th>Room</th>${days.map(d=>`<th style="padding:4px">${+d.slice(8)}</th>`).join("")}</tr>${rooms.map(r=>`<tr><td style="white-space:nowrap">${esc(r.name)}</td>${days.map(d=>{const b=bookings.find(b=>b.roomId==r.id&&b.status!="cancelled"&&b.ci<=d&&b.co>d);return `<td title="${b?esc(b.name)+" ("+b.status+")":""}" style="padding:0;min-width:22px;${b?"background:"+colr[b.status]:""}"></td>`}).join("")}</tr>`).join("")}</table></div>`}
+const hkView=()=>`<div class=tw><table><tr><th>Room</th><th>Today</th><th>Housekeeping</th><th></th></tr>${rooms.map(r=>{const d=r.hk=="dirty";return `<tr><td>${esc(r.name)}</td><td>${roomState(r,today())[0]}</td><td style="color:${d?"#e5484d":"#2fb67c"}">${d?"🧹 Dirty":"✓ Clean"}</td><td><button class="btn sm ${d?"":"ghost"}" onclick="setHk('${r.id}','${d?"clean":"dirty"}')">${d?"Mark clean":"Mark dirty"}</button></td></tr>`}).join("")}</table></div>`;
+const payView=()=>`<div class=tw><table><tr><th>Guest</th><th>Room</th><th>Total</th><th>Paid</th><th>Balance</th><th></th></tr>${[...bookings].filter(b=>b.status!="cancelled").sort((a,b)=>b.created-a.created).map(b=>{const bal=b.total-(b.paid||0);return `<tr><td>${esc(b.name)}</td><td>${esc(b.room)}</td><td>${money(b.total)}</td><td>${money(b.paid||0)}</td><td style="color:${bal>0?"#e5484d":"#2fb67c"}">${money(bal)}</td><td style="white-space:nowrap"><button class="btn sm" onclick="payModal('${b.id}')">Pay</button> <button class="btn sm ghost" onclick="invoice('${b.id}')">${bal>0?"Invoice":"Receipt"}</button></td></tr>`}).join("")}</table></div>`;
+const staffView=()=>`<form class=two onsubmit="addStaff(event)"><div><label>Staff email (needs a Firebase login)</label><input name=email type=email required></div><div><label>Role</label><select name=role><option>reception</option><option>housekeeping</option><option>kitchen</option><option>manager</option></select></div><button class=btn>Add staff</button></form><div class=tw><table>${staff.map(x=>`<tr><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td><button class="btn sm red" onclick="rm('staff','${x.id}')">✕</button></td></tr>`).join("")}</table></div><p class=mut style="margin-top:12px">Staff added here can only access this hotel. Emails listed in SUPER (top of the script) can manage every hotel.</p>`;
+Object.assign(window,{
+ setMo:d=>{const[y,m]=calMo.split("-").map(Number),t=new Date(y,m-1+d,1);calMo=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}`;admin()},
+ setHk:async(id,v)=>{await D.upd("rooms",id,{hk:v});admin()},
+ addStaff:async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.email=f.email.trim().toLowerCase();
+  
+  await D.put("staff",f.email,f);admin()},
+ payModal:id=>{const b=bookings.find(x=>x.id==id);modal(`<h3>Payment · ${esc(b.name)}</h3><p class=mut>Balance ${money(b.total-(b.paid||0))}</p><br><form onsubmit="savePay(event,'${id}')"><label>Amount (GH₵)</label><input name=amt type=number step=0.01 min=0.01 value=${b.total-(b.paid||0)} required><label>Method</label><select name=method><option>Cash</option><option>Mobile Money</option><option>Card</option><option>Bank transfer</option></select><button class=btn style="width:100%">Record payment</button></form>`)},
+ savePay:async(e,id)=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=bookings.find(x=>x.id==id);
+  await D.upd("bookings",id,{paid:(b.paid||0)+ +f.amt,pay:[...(b.pay||[]),{amt:+f.amt,method:f.method,at:today()}]});close();admin()},
+ invoice:id=>{const b=bookings.find(x=>x.id==id),paid=b.paid||0,w=window.open("","_blank");if(!w)return alert("Allow pop-ups to print.");
+  w.document.write(`<html><head><title>${b.total>paid?"Invoice":"Receipt"}</title></head><body style="font-family:sans-serif;max-width:600px;margin:30px auto;color:#111"><h2>${esc(S.name)}</h2><p>${esc(S.city)} · ${esc(S.phone)}</p><hr><h3>${b.total>paid?"INVOICE":"RECEIPT"} #${esc(String(b.id).slice(-6).toUpperCase())}</h3><p>Guest: ${esc(b.name)}<br>Room: ${esc(b.room)}<br>Stay: ${b.ci} to ${b.co} (${b.nights} night${b.nights>1?"s":""})</p><table width=100% border=1 cellpadding=8 style="border-collapse:collapse"><tr><td>Room charge</td><td align=right>${money(b.total)}</td></tr><tr><td>Paid</td><td align=right>${money(paid)}</td></tr><tr><td><b>Balance</b></td><td align=right><b>${money(b.total-paid)}</b></td></tr></table>${(b.pay||[]).map(p=>`<p style="margin:4px 0">${p.at} · ${esc(p.method)} · ${money(p.amt)}</p>`).join("")}<p>Thank you for staying with us.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()}});
+
+function theme(){const r=document.documentElement.style,c=/^#[0-9a-f]{6}$/i.test(S.color)?S.color:"#d4a853",n=parseInt(c.slice(1),16);
+ r.setProperty("--gold",c);r.setProperty("--glow",c+"38");r.setProperty("--gold2","#"+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,v+60).toString(16).padStart(2,"0")).join(""))}
+
+/* ====== ROUTER ====== */
+async function route(){const h=location.hash;
+ if(h=="#admin"){await admin();return}
+ if(view!="pub"){await load();pub()}
+ if(h)$(h)?.scrollIntoView({behavior:"smooth"})}
+window.onhashchange=route;
+D.onAuth(async u=>{user=u;if(location.hash=="#admin")admin()});
+await load();pub();route();
+</script></body></html>
