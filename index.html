@@ -68,7 +68,7 @@ const HID=(new URLSearchParams(location.search).get("h")||"main").toLowerCase().
 const DEMO=CFG.apiKey.startsWith("YOUR"); // demo mode = browser storage, admin password "admin"
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"GH₵ "+Number(n||0).toLocaleString(),bg=u=>u?`background-image:url('${esc(u)}')`:"";
-let S={},rooms=[],menu=[],bookings=[],orders=[],user=null,cart={},tab="frontdesk",view="",fdD="",staff=[],role="",calMo="",H=null,sales=[],salesP="7",lastRows=[],hotels=[],bills=[],ptab="hotels";
+let S={},rooms=[],menu=[],bookings=[],orders=[],user=null,cart={},tab="frontdesk",view="",fdD="",staff=[],role="",calMo="",H=null,sales=[],salesP="7",salesFrom="",salesTo="",lastRows=[],hotels=[],bills=[],ptab="hotels";
 const DEF={name:HID=="main"?"DANEST HOTEL":HID.replace(/-/g," ").toUpperCase(),tagline:"Comfort, calm and great food",phone:"+233 20 000 0000",whatsapp:"233200000000",city:"Winneba, Ghana",restaurant:true,color:"#d4a853",hero:"",amenities:"Free Wi-Fi, Air conditioning, 24/7 front desk, Secure parking"};
 let D;
 if(DEMO){
@@ -256,14 +256,15 @@ function salesRows(){const r=[];
  sales.forEach(x=>r.push({d:x.at,item:x.item,cat:x.cat,m:x.method,amt:+x.amt,id:x.id}));
  return r.sort((a,b)=>b.d.localeCompare(a.d))}
 function salesView(){
- const td=today(),n=salesP=="m"?+td.slice(8):+salesP,from=salesP=="m"?td.slice(0,8)+"01":addDay(td,-(n-1)),rows=salesRows().filter(x=>x.d>=from&&x.d<=td);lastRows=rows;
+ const td=today(),cu=salesP=="c",f0=cu?(salesFrom||addDay(td,-29)):salesP=="m"?td.slice(0,8)+"01":addDay(td,-(+salesP-1)),t0=cu?(salesTo||td):td,lo=f0<=t0?f0:t0,hi=f0<=t0?t0:f0,n=Math.round((new Date(hi)-new Date(lo))/864e5)+1,mo=n>62,key=d=>mo?d.slice(0,7):d,rows=salesRows().filter(x=>x.d>=lo&&x.d<=hi);lastRows=rows;
+ const keys=[];if(mo){let y=+lo.slice(0,4),m=+lo.slice(5,7);while(y+"-"+String(m).padStart(2,"0")<=hi.slice(0,7)){keys.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}}}else for(let i=0;i<n;i++)keys.push(addDay(lo,i));
  const z=()=>({Rooms:0,"Food & Bar":0,Other:0}),G=z(),M={},Dy={},col={Rooms:"#d4a853","Food & Bar":"#2fb67c",Other:"#5b8def"};
- rows.forEach(x=>{const g=grp(x.cat);G[g]+=x.amt;M[x.m]=(M[x.m]||0)+x.amt;(Dy[x.d]=Dy[x.d]||z())[g]+=x.amt});
- const tot=rows.reduce((a,x)=>a+x.amt,0),sum=v=>v?v.Rooms+v["Food & Bar"]+v.Other:0,days=[...Array(n)].map((_,i)=>addDay(from,i)),mx=Math.max(1,...days.map(d=>sum(Dy[d])));
- const bars=days.map(d=>{const v=Dy[d]||z(),t=sum(v);return `<div class=bar title="${d}: ${money(t)}"><div class=sw><div class=stack style="height:${t?Math.max(3,Math.round(t/mx*120)):0}px">${Object.keys(col).map(k=>v[k]?`<i style="flex:${v[k]};background:${col[k]}"></i>`:"").join("")}</div></div><small>${d.slice(8)}</small></div>`}).join("");
+ rows.forEach(x=>{const g=grp(x.cat);G[g]+=x.amt;M[x.m]=(M[x.m]||0)+x.amt;(Dy[key(x.d)]=Dy[key(x.d)]||z())[g]+=x.amt});
+ const tot=rows.reduce((a,x)=>a+x.amt,0),sum=v=>v?v.Rooms+v["Food & Bar"]+v.Other:0,days=keys,mx=Math.max(1,...days.map(d=>sum(Dy[d])));
+ const bars=days.map(d=>{const v=Dy[d]||z(),t=sum(v);return `<div class=bar title="${d}: ${money(t)}"><div class=sw><div class=stack style="height:${t?Math.max(3,Math.round(t/mx*120)):0}px">${Object.keys(col).map(k=>v[k]?`<i style="flex:${v[k]};background:${col[k]}"></i>`:"").join("")}</div></div><small>${d.slice(mo?5:8)}</small></div>`}).join("");
  const meth=Object.entries(M).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class=row style="margin:0"><span>${esc(k=="-"?"Not recorded":k)}</span><b>${money(v)}</b></div><div class=mbar><i style="width:${tot?v/tot*100:0}%"></i></div>`).join("")||"<p class=mut>No sales in this period.</p>";
- const sp=[["1","Today"],["7","Last 7 days"],["30","Last 30 days"],["m","This month"]];
- return `<div class=two style="align-items:end"><div><label>Period</label><select onchange="setSp(this.value)">${sp.map(o=>`<option value="${o[0]}" ${o[0]==salesP?"selected":""}>${o[1]}</option>`).join("")}</select></div><div><button class="btn ghost" style="margin-bottom:14px;width:100%" onclick="exportSales()">⬇ Export CSV</button></div></div>
+ const sp=[["1","Today"],["7","Last 7 days"],["30","Last 30 days"],["m","This month"],["c","Custom dates"]];
+ return `<div class=two style="align-items:end"><div><label>Period</label><select onchange="setSp(this.value)">${sp.map(o=>`<option value="${o[0]}" ${o[0]==salesP?"selected":""}>${o[1]}</option>`).join("")}</select></div><div><button class="btn ghost" style="margin-bottom:14px;width:100%" onclick="exportSales()">⬇ Export CSV</button></div></div>${cu?`<div class=two><div><label>From</label><input type=date value="${lo}" onchange="setRange('from',this.value)"></div><div><label>To</label><input type=date value="${hi}" onchange="setRange('to',this.value)"></div></div>`:""}<p class=mut style="margin:-4px 0 14px">Showing ${lo} to ${hi}${mo?" (chart grouped by month)":""}</p>
  <div class=stats><div class=stat><b>${money(tot)}</b>Total sales</div><div class=stat><b style="color:${col.Rooms}">${money(G.Rooms)}</b>Rooms</div><div class=stat><b style="color:${col["Food & Bar"]}">${money(G["Food & Bar"])}</b>Food &amp; bar</div><div class=stat><b style="color:${col.Other}">${money(G.Other)}</b>Other</div><div class=stat><b>${rows.length}</b>Transactions</div></div>
  <div class=panel><h3>Sales by day</h3><div class=chart>${bars}</div><div class=legend>${Object.keys(col).map(k=>`<span><i style="background:${col[k]}"></i>${k}</span>`).join("")}</div></div>
  <div class=panel><h3>How guests paid</h3>${meth}</div>
@@ -271,7 +272,8 @@ function salesView(){
  <div class=tw><table><tr><th>Date</th><th>Item</th><th>Category</th><th>Method</th><th>Amount</th><th></th></tr>${rows.slice(0,200).map(x=>`<tr><td>${x.d}</td><td>${esc(x.item)}</td><td>${esc(x.cat)}</td><td>${esc(x.m=="-"?"":x.m)}</td><td><b>${money(x.amt)}</b></td><td>${x.id?`<button class="btn sm red" onclick="rm('sales','${x.id}')">✕</button>`:""}</td></tr>`).join("")}</table></div>
  <p class=mut style="margin-top:10px">Room income comes from payments recorded on bookings. Restaurant income comes from orders marked served. Add anything else (bar, laundry and so on) above.</p>`}
 Object.assign(window,{
- setSp:v=>{salesP=v;admin()},
+ setSp:v=>{salesP=v;if(v=="c"){salesFrom=salesFrom||addDay(today(),-29);salesTo=salesTo||today()}admin()},
+ setRange:(k,v)=>{if(k=="from")salesFrom=v;else salesTo=v;admin()},
  addSale:async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));await D.add("sales",{item:f.item,cat:f.cat,amt:+f.amt,method:f.method,at:f.at,by:user.email||"",created:Date.now()});admin()},
  exportSales:()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',c=["Date,Item,Category,Method,Amount",...lastRows.map(x=>[x.d,q(x.item),x.cat,x.m,x.amt].join(","))].join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download=`sales-${HID}-${today()}.csv`;a.click()}});
 
