@@ -53,6 +53,10 @@ h3{font-size:27px;font-weight:700;line-height:1.15;letter-spacing:.01em}.pad h3{
 nav b{font-size:26px;font-weight:700;letter-spacing:.04em}.stat b{font-size:42px;font-weight:600}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{height:38px;width:auto;max-width:90px;object-fit:contain;border-radius:6px}.hlogo{height:88px;max-width:220px;object-fit:contain;display:block;margin-bottom:22px}
 .banner{background:#d4a85322;border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin-bottom:18px;color:var(--gold2);font-size:14px}
+.panel{background:linear-gradient(160deg,#18233b,#101828);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}.panel h3{font-size:24px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.bar{flex:1 0 22px;display:flex;flex-direction:column;align-items:center;gap:4px}.sw{height:120px;width:100%;display:flex;align-items:flex-end}.stack{width:100%;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden}.stack i{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.mbar{height:6px;border-radius:6px;background:#0a0f1c;margin:6px 0 14px;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div id="app"></div><div id="modal"></div>
@@ -64,7 +68,7 @@ const HID=(new URLSearchParams(location.search).get("h")||"main").toLowerCase().
 const DEMO=CFG.apiKey.startsWith("YOUR"); // demo mode = browser storage, admin password "admin"
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"GH₵ "+Number(n||0).toLocaleString(),bg=u=>u?`background-image:url('${esc(u)}')`:"";
-let S={},rooms=[],menu=[],bookings=[],orders=[],user=null,cart={},tab="frontdesk",view="",fdD="",staff=[],role="",calMo="",H=null,hotels=[],bills=[],ptab="hotels";
+let S={},rooms=[],menu=[],bookings=[],orders=[],user=null,cart={},tab="frontdesk",view="",fdD="",staff=[],role="",calMo="",H=null,sales=[],salesP="7",lastRows=[],hotels=[],bills=[],ptab="hotels";
 const DEF={name:HID=="main"?"DANEST HOTEL":HID.replace(/-/g," ").toUpperCase(),tagline:"Comfort, calm and great food",phone:"+233 20 000 0000",whatsapp:"233200000000",city:"Winneba, Ghana",restaurant:true,color:"#d4a853",hero:"",amenities:"Free Wi-Fi, Air conditioning, 24/7 front desk, Secure parking"};
 let D;
 if(DEMO){
@@ -94,7 +98,7 @@ async function load(){
   for(const m of [["Jollof Rice & Chicken","Mains",65],["Grilled Tilapia & Banku","Mains",80],["Club Sandwich","Snacks",45],["Fresh Fruit Juice","Drinks",20]])await D.add("menu",{name:m[0],cat:m[1],price:m[2],available:true,img:""});
   rooms=await D.list("rooms");menu=await D.list("menu");
  }
- if(user){try{bookings=await D.list("bookings");orders=await D.list("orders");staff=await D.list("staff")}catch(e){bookings=[];orders=[];staff=[]}}
+ if(user){try{bookings=await D.list("bookings");orders=await D.list("orders");staff=await D.list("staff");sales=await D.list("sales")}catch(e){bookings=[];orders=[];staff=[];sales=[]}}
 }
 const modal=h=>{document.documentElement.classList.add("lock");$("#modal").innerHTML=`<div class="box">${h}</div>`;$("#modal").classList.add("on")};
 const closeModal=()=>{$("#modal").classList.remove("on");document.documentElement.classList.remove("lock")};$("#modal").onclick=e=>{if(e.target.id=="modal")closeModal()};
@@ -131,11 +135,11 @@ async function admin(){view="admin";
  if(!user){loginView();return}
  await load();if(blocked())return blockedView("Subscription expired or hotel suspended",1);role=isSuper()?"manager":staff.find(x=>x.email==(user.email||"").toLowerCase())?.role||"none";
  if(role=="none"){$("#app").innerHTML='<nav><b>No access</b><button class="btn sm ghost" onclick="logout()">Sign out</button></nav><div class=wrap><p>Your account is not registered as staff. Ask the manager to add you.</p></div>';return}
- await syncAll();const AL=["frontdesk","calendar","overview","bookings","payments","housekeeping","rooms","menu","orders","staff","settings"].filter(t=>(S.restaurant||!["menu","orders"].includes(t))&&(role=="manager"||(ROLES[role]||[]).includes(t)));if(!AL.includes(tab))tab=AL[0];
+ await syncAll();const AL=["frontdesk","calendar","overview","bookings","payments","sales","housekeeping","rooms","menu","orders","staff","settings"].filter(t=>(S.restaurant||!["menu","orders"].includes(t))&&(role=="manager"||(ROLES[role]||[]).includes(t)));if(!AL.includes(tab))tab=AL[0];
  const td=new Date().toISOString().slice(0,10),act=bookings.filter(b=>b.status!="cancelled"),rev=act.reduce((a,b)=>a+b.total,0)+orders.filter(o=>o.status!="cancelled").reduce((a,o)=>a+o.total,0);
  const sel=(c,id,v,opts)=>`<select onchange="setSt('${c}','${id}',this.value)">${opts.map(o=>`<option ${o==v?"selected":""}>${o}</option>`).join("")}</select>`;
  const tabs={
- frontdesk:fdView(),calendar:calView(),payments:payView(),housekeeping:hkView(),staff:staffView(),
+ frontdesk:fdView(),calendar:calView(),payments:payView(),sales:salesView(),housekeeping:hkView(),staff:staffView(),
  overview:`<div class=stats><div class=stat><b>${bookings.filter(b=>b.status=="pending").length}</b>Pending bookings</div><div class=stat><b>${bookings.filter(b=>b.ci==td&&b.status!="cancelled").length}</b>Check-ins today</div><div class=stat><b>${orders.filter(o=>o.status=="new").length}</b>New food orders</div><div class=stat><b>${money(rev)}</b>Total revenue</div></div>`,
  bookings:`<div class=tw><table><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th></th></tr>${[...bookings].sort((a,b)=>b.created-a.created).map(b=>`<tr><td>${esc(b.name)}<br><small>${esc(b.phone)}</small></td><td>${esc(b.room)}</td><td>${b.ci} → ${b.co}</td><td>${money(b.total)}</td><td>${sel("bookings",b.id,b.status,["pending","confirmed","checked-in","checked-out","cancelled"])}</td><td><button class="btn sm red" onclick="rm('bookings','${b.id}')">✕</button></td></tr>`).join("")}</table></div>`,
  rooms:`<form class=two onsubmit="add(event,'rooms')"><div><label>Room name / number (e.g. Room 101 - Deluxe)</label><input name=name required></div><div><label>Price/night</label><input name=price type=number required></div><div><label>Max guests</label><input name=guests type=number value=2></div><div><label>Photo (upload or take one)</label><input type=file accept="image/*" onchange="prev(this)"><input type=hidden name=img><img hidden style="width:100%;border-radius:12px;margin-bottom:12px"></div><div style="grid-column:1/-1"><label>Description</label><input name=desc></div><button class=btn>Add room</button></form><div class=tw><table>${rooms.map(r=>`<tr><td><span class=th style="${bg(r.img)}" onclick="photo('rooms','${r.id}')">${r.img?"":"📷"}</span></td><td>${esc(r.name)}</td><td>${money(r.price)}</td><td>${sel("rooms",r.id,r.available===false?"unavailable":"available",["available","unavailable"])}</td><td><button class="btn sm red" onclick="rm('rooms','${r.id}')">✕</button></td></tr>`).join("")}</table></div>`,
@@ -180,7 +184,7 @@ Object.assign(window,{
   closeModal();admin()}});
 
 /* ====== ROLES, CALENDAR, HOUSEKEEPING, PAYMENTS ====== */
-const ROLES={reception:["frontdesk","calendar","bookings","payments","housekeeping"],housekeeping:["housekeeping"],kitchen:["orders","menu"]};
+const ROLES={reception:["frontdesk","calendar","bookings","payments","sales","housekeeping"],housekeeping:["housekeeping"],kitchen:["orders","menu"]};
 function calView(){calMo=calMo||today().slice(0,7);const[y,m]=calMo.split("-").map(Number),n=new Date(y,m,0).getDate(),days=[...Array(n)].map((_,i)=>`${calMo}-${String(i+1).padStart(2,"0")}`),
  colr={pending:"#8a7440",confirmed:"#d4a853","checked-in":"#e5484d","checked-out":"#64708a"};
  return `<div class=row style="justify-content:flex-start;gap:12px"><button class="btn sm ghost" onclick="setMo(-1)">‹</button><b>${new Date(y,m-1).toLocaleString("en",{month:"long",year:"numeric"})}</b><button class="btn sm ghost" onclick="setMo(1)">›</button></div>
@@ -244,6 +248,33 @@ Object.assign(window,{
   w.document.write(`<html><head><title>Receipt</title></head><body style="font-family:sans-serif;max-width:600px;margin:30px auto;color:#111"><h2>DANEST IT CONSULT</h2><p>Hotel system subscription</p><hr><h3>RECEIPT</h3><p>Hotel: ${esc(b.hotelName)}<br>Date: ${b.at}<br>Method: ${esc(b.method)}${b.ref?" · Ref "+esc(b.ref):""}</p><p>Amount: <b>${money(b.amt)}</b><br>Period: ${b.months} month(s), paid until ${b.until}</p><p>Thank you.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.closeModal()}});
 
 const renewBanner=()=>{if(DEMO||role!="manager"||isSuper()||!H?.paidUntil)return"";const d=Math.round((new Date(H.paidUntil)-new Date(today()))/864e5);return d<=7?`<div class=banner>⚠️ Your subscription ${d<=0?"ends today":"ends in "+d+" day(s)"} (${esc(H.paidUntil)}). Please contact ${esc(SUPER[0])} to renew.</div>`:""};
+/* ====== SALES RECORDS ====== */
+const grp=c=>c=="Rooms"?"Rooms":["Restaurant","Bar"].includes(c)?"Food & Bar":"Other";
+function salesRows(){const r=[];
+ bookings.forEach(b=>(b.pay||[]).forEach(p=>r.push({d:p.at,item:`${b.room} · ${b.name}`,cat:"Rooms",m:p.method,amt:+p.amt})));
+ orders.filter(o=>o.status=="served").forEach(o=>r.push({d:new Date(o.created).toISOString().slice(0,10),item:`Order · ${o.name} (${o.where})`,cat:"Restaurant",m:"-",amt:+o.total}));
+ sales.forEach(x=>r.push({d:x.at,item:x.item,cat:x.cat,m:x.method,amt:+x.amt,id:x.id}));
+ return r.sort((a,b)=>b.d.localeCompare(a.d))}
+function salesView(){
+ const td=today(),n=salesP=="m"?+td.slice(8):+salesP,from=salesP=="m"?td.slice(0,8)+"01":addDay(td,-(n-1)),rows=salesRows().filter(x=>x.d>=from&&x.d<=td);lastRows=rows;
+ const z=()=>({Rooms:0,"Food & Bar":0,Other:0}),G=z(),M={},Dy={},col={Rooms:"#d4a853","Food & Bar":"#2fb67c",Other:"#5b8def"};
+ rows.forEach(x=>{const g=grp(x.cat);G[g]+=x.amt;M[x.m]=(M[x.m]||0)+x.amt;(Dy[x.d]=Dy[x.d]||z())[g]+=x.amt});
+ const tot=rows.reduce((a,x)=>a+x.amt,0),sum=v=>v?v.Rooms+v["Food & Bar"]+v.Other:0,days=[...Array(n)].map((_,i)=>addDay(from,i)),mx=Math.max(1,...days.map(d=>sum(Dy[d])));
+ const bars=days.map(d=>{const v=Dy[d]||z(),t=sum(v);return `<div class=bar title="${d}: ${money(t)}"><div class=sw><div class=stack style="height:${t?Math.max(3,Math.round(t/mx*120)):0}px">${Object.keys(col).map(k=>v[k]?`<i style="flex:${v[k]};background:${col[k]}"></i>`:"").join("")}</div></div><small>${d.slice(8)}</small></div>`}).join("");
+ const meth=Object.entries(M).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class=row style="margin:0"><span>${esc(k=="-"?"Not recorded":k)}</span><b>${money(v)}</b></div><div class=mbar><i style="width:${tot?v/tot*100:0}%"></i></div>`).join("")||"<p class=mut>No sales in this period.</p>";
+ const sp=[["1","Today"],["7","Last 7 days"],["30","Last 30 days"],["m","This month"]];
+ return `<div class=two style="align-items:end"><div><label>Period</label><select onchange="setSp(this.value)">${sp.map(o=>`<option value="${o[0]}" ${o[0]==salesP?"selected":""}>${o[1]}</option>`).join("")}</select></div><div><button class="btn ghost" style="margin-bottom:14px;width:100%" onclick="exportSales()">⬇ Export CSV</button></div></div>
+ <div class=stats><div class=stat><b>${money(tot)}</b>Total sales</div><div class=stat><b style="color:${col.Rooms}">${money(G.Rooms)}</b>Rooms</div><div class=stat><b style="color:${col["Food & Bar"]}">${money(G["Food & Bar"])}</b>Food &amp; bar</div><div class=stat><b style="color:${col.Other}">${money(G.Other)}</b>Other</div><div class=stat><b>${rows.length}</b>Transactions</div></div>
+ <div class=panel><h3>Sales by day</h3><div class=chart>${bars}</div><div class=legend>${Object.keys(col).map(k=>`<span><i style="background:${col[k]}"></i>${k}</span>`).join("")}</div></div>
+ <div class=panel><h3>How guests paid</h3>${meth}</div>
+ <div class=panel><h3>Record a sale</h3><form class=two onsubmit="addSale(event)"><div><label>Item / description</label><input name=item required></div><div><label>Category</label><select name=cat><option>Restaurant</option><option>Bar</option><option>Laundry</option><option>Other</option></select></div><div><label>Amount (GH₵)</label><input name=amt type=number step=0.01 min=0.01 required></div><div><label>Method</label><select name=method><option>Cash</option><option>Mobile Money</option><option>Card</option><option>Bank transfer</option></select></div><div><label>Date</label><input type=date name=at value=${td} required></div><button class=btn>Add sale</button></form></div>
+ <div class=tw><table><tr><th>Date</th><th>Item</th><th>Category</th><th>Method</th><th>Amount</th><th></th></tr>${rows.slice(0,200).map(x=>`<tr><td>${x.d}</td><td>${esc(x.item)}</td><td>${esc(x.cat)}</td><td>${esc(x.m=="-"?"":x.m)}</td><td><b>${money(x.amt)}</b></td><td>${x.id?`<button class="btn sm red" onclick="rm('sales','${x.id}')">✕</button>`:""}</td></tr>`).join("")}</table></div>
+ <p class=mut style="margin-top:10px">Room income comes from payments recorded on bookings. Restaurant income comes from orders marked served. Add anything else (bar, laundry and so on) above.</p>`}
+Object.assign(window,{
+ setSp:v=>{salesP=v;admin()},
+ addSale:async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));await D.add("sales",{item:f.item,cat:f.cat,amt:+f.amt,method:f.method,at:f.at,by:user.email||"",created:Date.now()});admin()},
+ exportSales:()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',c=["Date,Item,Category,Method,Amount",...lastRows.map(x=>[x.d,q(x.item),x.cat,x.m,x.amt].join(","))].join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download=`sales-${HID}-${today()}.csv`;a.click()}});
+
 /* ====== GUEST-VISIBLE AVAILABILITY ====== */
 const busyNow=(r,d)=>!!r.occ||(r.busy||[]).some(x=>x.a<=d&&d<x.z);
 const freeFrom=(r,d)=>{let f=d,ch=true;while(ch){ch=false;for(const x of r.busy||[])if(x.a<=f&&f<x.z){f=x.z;ch=true}}return f};
